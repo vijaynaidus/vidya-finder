@@ -1,0 +1,25 @@
+name: Daily date check
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: state
+          key: pages-${{ github.run_id }}
+          restore-keys: pages-
+      - run: python3 tools/watch.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s report.md || exit 0
+          gh issue create --title "Dates to check: $(date +%d-%b-%Y)" --body-file report.md
