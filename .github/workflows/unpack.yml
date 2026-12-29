@@ -1,0 +1,22 @@
+name: Unpack upload
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -f vidya-finder.zip || exit 0
+          unzip -q vidya-finder.zip -d "$RUNNER_TEMP/x"
+          rm -rf "$RUNNER_TEMP/x/vidya-finder/.git"
+          cp -a "$RUNNER_TEMP/x/vidya-finder/." .
+          git rm -q vidya-finder.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Vidya Finder source code"
+          git push
