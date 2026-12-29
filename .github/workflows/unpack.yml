@@ -1,0 +1,25 @@
+name: Unpack an uploaded update
+on:
+  push:
+    branches: [main]
+    paths: ['vidya-finder*.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          z=$(ls -t vidya-finder*.zip | head -1)
+          unzip -q "$z" -d "$RUNNER_TEMP/x"
+          cd "$RUNNER_TEMP/x/vidya-finder"
+          rm -rf .git .github
+          cp -a . "$GITHUB_WORKSPACE/"
+          cd "$GITHUB_WORKSPACE"
+          git rm -q vidya-finder*.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update from uploaded zip"
+          git push
