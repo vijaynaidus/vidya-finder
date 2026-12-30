@@ -1,13 +1,10 @@
-FROM nginx:alpine
-ENV PORT=10000
-RUN mkdir -p /etc/nginx/templates && printf '%s\n' \
-  'server {' \
-  '  listen ${PORT};' \
-  '  root /usr/share/nginx/html;' \
-  '  index index.html;' \
-  '  gzip on;' \
-  '  gzip_types text/css application/javascript application/json;' \
-  '}' > /etc/nginx/templates/default.conf.template
-COPY index.html *.js /usr/share/nginx/html/
-COPY data /usr/share/nginx/html/data
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production PORT=10000
+COPY server.js ./
+COPY index.html manifest.webmanifest icon.svg icon-192.png icon-512.png ./public/
+COPY host.js content.js guides.js plusdata.js mapdata.js index-data.js land.js tools.js plus.js extra.js app.js shell.js live.js sw.js ./public/
+COPY data ./public/data
+USER node
 EXPOSE 10000
+CMD ["node","server.js"]
