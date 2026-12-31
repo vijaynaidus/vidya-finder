@@ -43,6 +43,7 @@ Never put a key in a file here. Without these settings the site still works: AI 
 | `content.js` | Admissions, exams, state benefits, boards, rights |
 | `guides.js`, `plusdata.js` | Guides and data for the study tools |
 | `tools.js`, `plus.js`, `extra.js` | Study, money, career, parent, teacher and support tools |
+| `coursedata.js`, `courses.js` | Course guide: 165 courses, streams, PhD, rules, charts and compare |
 | `host.js`, `server.js`, `sw.js` | Downloads, AI, reports, offline use and installing on your own website |
 | `shell.js`, `live.js`, `land.js`, `mapdata.js` | Menu, search, home page and maps |
 | `data/` | Schools and colleges, one file for each state |
@@ -50,6 +51,10 @@ Never put a key in a file here. Without these settings the site still works: AI 
 ## Updating admissions
 
 Edit the `ADM` list at the top of `content.js`. Each entry has an opening date `o`, a closing date `c`, the student's current class `cl`, and a state `st` (or `All`). The open, soon and closed labels update by themselves from today's date.
+
+## Updating courses
+
+Each course is one line in `coursedata.js`. The line at the top of the file explains the order. Fees and pay are rough guides, not official figures.
 
 ## Data
 

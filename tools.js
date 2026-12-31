@@ -106,8 +106,8 @@ $('o-qz').innerHTML=mx?`<b>${o.filter(x=>x[1]==mx).map(x=>SN[x[0]]).slice(0,2).j
 $('cl').innerHTML=g(CAR.filter(x=>!val('cs2')||x[1]==val('cs2')).map(x=>card(x[0],E(x[2])+'.<br><b>₹'+E(x[3])+(/basic|up|shop/.test(x[3])?'':' a month')+'</b>',SN[x[1]])))});
 
 /* 36-40 */
-add('courses','Courses, skills and jobs','What to study after Class 12, skill courses, apprenticeships, government jobs and free online classes.','',
-sub('After Class 12')+g(COUR.map(x=>card(x[0],E(x[1]))))+sub('Skill courses, apprenticeships and internships')+g(SKILL.map(x=>card(x[0],E(x[1]),'',li(x[2],x[3]))))+sub('Government jobs by qualification')+g(GOV.map(x=>card(x[0],E(x[1])+'.<br><b>Basic pay ₹'+E(x[2])+'</b>')))+`<p class="note">Basic pay is from the 7th Pay Commission, before allowances. Agniveer pay is separate.</p>`+sub('Free online learning')+g(FREE.map(x=>card(x[0],E(x[1]),'Free',li(x[2],'Open')))));
+add('courses','Skills and jobs','Skill courses, apprenticeships, government jobs and free online classes.','',
+`<p class="note">Looking for diplomas, degrees, PG or PhD? See <a href="#allcourses">all courses</a>.</p>`+sub('Skill courses, apprenticeships and internships')+g(SKILL.map(x=>card(x[0],E(x[1]),'',li(x[2],x[3]))))+sub('Government jobs by qualification')+g(GOV.map(x=>card(x[0],E(x[1])+'.<br><b>Basic pay ₹'+E(x[2])+'</b>')))+`<p class="note">Basic pay is from the 7th Pay Commission, before allowances. Agniveer pay is separate.</p>`+sub('Free online learning')+g(FREE.map(x=>card(x[0],E(x[1]),'Free',li(x[2],'Open')))));
 
 /* 41-46 */
 add('abroadplan','Plan your move abroad','Money to show, visa steps, work rules and a month-by-month plan.','<b>18 months</b>UK post-study stay from January 2027',
